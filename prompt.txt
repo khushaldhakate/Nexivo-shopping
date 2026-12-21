@@ -1,0 +1,35 @@
+web application type: E-commerce web application (shopping)
+
+Tech stack :
+FE: HTML ,  tailwind CSS  JavaScript .
+BE: NOde js, SQLite DB()
+lUse best UI/UX  with animation . Make it mobile friendly
+important : Webapplication should be deployed in render 
+
+brand name : Nexivo(create a logo proper and perfect/"C:\Users\khush\Downloads\image_553d899d.jpg")
+
+web theme : By default Light (toggle  Light & Dark mode)
+
+users  (Actors):
+
+1. user(name ,Email,contact no.(max 10 digit),address, password(sha256))
+2.admin(email:admin@gamil.com, password(sha256):Admin@123)
+
+
+admin control:
+1.delete categories
+2.update categories
+3. change categories ,
+4. add categories,
+5 add items, and prices
+
+
+important working will be smooth and easy to sue 
+
+
+most important: 
+ Add meta Title, Meta disc, meta keyword in order to rank Website on google search and Bing Search .
+ make sure the website shoudl rank within in a month and also get some traffic add extra page blogs.
+ create 2-3 blogs on technical topics with image;
+
+

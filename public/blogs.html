@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexivo Tech Blogs — Edge AI, USB4 v2, Thunderbolt 5 &amp; Spatial Audio Guides</title>
+  <meta name="description" content="In-depth technical articles and engineering guides from the Nexivo Lab covering Edge AI NPUs, INT8 quantization, USB4 v2 / Thunderbolt 5, and hybrid ANC acoustic DSP." />
+  <meta name="keywords" content="Nexivo tech blog, Edge AI guide, NPU quantization, USB4 v2 vs Thunderbolt 5, hybrid ANC explained, spatial audio HRTF, hardware engineering blogs" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="/blogs.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nexivo Tech Blogs — Engineering Deep Dives" />
+  <meta property="og:description" content="Read technical guides on Edge AI, Thunderbolt 5, and Spatial Audio engineered for developers and enthusiasts." />
+  <meta property="og:image" content="/assets/images/blog-edge-ai.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tailwind.css" />
+  <script>if (localStorage.getItem('nexivo_theme') === 'dark') document.documentElement.classList.add('dark');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Nexivo Engineering Blog",
+    "description": "Technical articles covering Edge AI, high-speed USB4/Thunderbolt connectivity, and spatial audio DSP."
+  }
+  </script>
+</head>
+<body data-page="blogs">
+  <div id="nexivo-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="max-w-3xl mb-10">
+      <span class="badge-pill bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-300 mb-3">Nexivo Engineering Lab</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">Technical Blogs &amp; Deep Dives</h1>
+      <p class="text-base text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
+        Research-backed guides on silicon, connectivity standards, and acoustic engineering—crafted to help you build smarter setups and stay ahead of hardware trends.
+      </p>
+    </header>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div id="blogs-categories" class="flex flex-wrap gap-2"></div>
+      <div class="relative w-full sm:w-72">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+        <input id="blogs-search" type="search" placeholder="Search technical articles..." class="input-field pl-10" />
+      </div>
+    </div>
+
+    <div id="blogs-featured" class="mb-10 hidden"></div>
+
+    <div id="blogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="card-surface h-80 skeleton"></div>
+      <div class="card-surface h-80 skeleton"></div>
+      <div class="card-surface h-80 skeleton"></div>
+    </div>
+  </main>
+
+  <div id="nexivo-footer"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/blogs.js"></script>
+</body>
+</html>

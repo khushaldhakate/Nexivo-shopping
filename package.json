@@ -1,0 +1,33 @@
+{
+  "name": "nexivo-ecommerce",
+  "version": "1.0.0",
+  "description": "Nexivo — Modern SEO-optimized E-Commerce storefront with Node.js, SQLite, Tailwind CSS, Light/Dark mode, Admin Panel, and Technical Blogs.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./public/css/tailwind.css --watch",
+    "build": "npm run build:css"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  },
+  "keywords": [
+    "nexivo",
+    "ecommerce",
+    "nodejs",
+    "sqlite",
+    "tailwindcss",
+    "seo",
+    "render"
+  ],
+  "license": "MIT"
+}

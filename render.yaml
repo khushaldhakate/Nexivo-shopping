@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: nexivo-store
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build:css
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /tmp/nexivo.db
+      - key: ADMIN_EMAIL
+        value: admin@nexivo.store
+      - key: ADMIN_PASSWORD
+        value: Admin@123
+      - key: ADMIN_ADDRESS
+        value: Nexivo HQ, 42 Innovation Drive, Bengaluru 560001

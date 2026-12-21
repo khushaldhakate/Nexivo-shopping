@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Center | Nexivo</title>
+  <meta name="description" content="Nexivo Admin Dashboard for managing categories, reassigning products, adding items and prices, and viewing customer orders." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tailwind.css" />
+  <script>if (localStorage.getItem('nexivo_theme') === 'dark') document.documentElement.classList.add('dark');</script>
+</head>
+<body data-page="admin">
+  <!-- Dedicated Admin Portal Header (separate from Customer Storefront) -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="/admin.html" class="inline-flex items-center gap-2.5 select-none">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 via-indigo-700 to-cyan-600 shadow-glow flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" aria-hidden="true">
+              <path d="M9 28V8h4.8l8.4 13.4V8H27v20h-4.8l-8.4-13.4V28H9z" fill="#FFFFFF"/>
+              <circle cx="29.5" cy="7.5" r="2.2" fill="#67E8F9"/>
+            </svg>
+          </span>
+          <span class="text-lg font-display font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+            Nexivo<span class="text-cyan-500">.</span>
+          </span>
+        </a>
+        <span class="badge-pill bg-slate-900 dark:bg-indigo-600 text-white text-[10px] uppercase tracking-wider px-2.5 py-0.5">Admin Portal</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="Nexivo.toggleTheme()" aria-label="Toggle light and dark theme" title="Toggle Light / Dark Mode"
+          class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-center hover:border-indigo-400 transition-colors">
+          <span data-theme-icon></span>
+        </button>
+        <a href="/" class="btn-secondary text-xs py-2 px-3.5">View Store</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 min-h-[75vh]">
+    <!-- Access Denied (when signed in as a Customer) -->
+    <section id="admin-access-denied" class="hidden max-w-md mx-auto py-12">
+      <div class="card-surface p-7 sm:p-8 text-center space-y-4">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+        </div>
+        <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">Access Denied</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-400">
+          Customer accounts do not have permission to access the Admin Portal.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-2">
+          <a href="/" class="btn-secondary text-xs">Go to Storefront</a>
+          <button type="button" id="denied-signout-btn" class="btn-primary text-xs">Sign Out Customer</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Login Gate (separate from Customer Login) -->
+    <section id="admin-login-gate" class="hidden max-w-md mx-auto py-8">
+      <div class="card-surface p-7 sm:p-8 space-y-5">
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-600 to-cyan-500 text-white flex items-center justify-center shadow-glow mb-3">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white">Admin Sign In</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Authorized administrators only.</p>
+        </div>
+
+        <form id="admin-gate-form" class="space-y-4">
+          <div>
+            <label for="gate-mail" class="label-text">Admin Mail</label>
+            <input id="gate-mail" type="email" required placeholder="Enter admin email" class="input-field" autocomplete="username" />
+          </div>
+          <div>
+            <label for="gate-password" class="label-text">Password</label>
+            <input id="gate-password" type="password" required placeholder="Enter admin password" class="input-field" autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn-primary w-full py-3">Sign In to Admin Portal</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Admin Workspace -->
+    <section id="admin-workspace" class="hidden space-y-8 animate-fade-in">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="badge-pill bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-300 mb-2">Nexivo Admin Control</span>
+          <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">Store Management Dashboard</h1>
+          <p id="admin-identity" class="text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" onclick="AdminApp.openCategoryModal()" class="btn-secondary text-xs">+ Add Category</button>
+          <button type="button" onclick="AdminApp.openProductModal()" class="btn-primary text-xs">+ Add Item &amp; Price</button>
+          <button type="button" id="admin-logout-btn" class="btn-secondary text-xs text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900/60 hover:border-rose-400">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div id="admin-kpis" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+
+      <!-- Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800">
+        <button type="button" data-admin-tab="categories" class="admin-tab px-4 py-2.5 text-sm font-bold border-b-2 whitespace-nowrap transition-colors">Categories &amp; Move</button>
+        <button type="button" data-admin-tab="products" class="admin-tab px-4 py-2.5 text-sm font-bold border-b-2 whitespace-nowrap transition-colors">Items &amp; Prices</button>
+        <button type="button" data-admin-tab="orders" class="admin-tab px-4 py-2.5 text-sm font-bold border-b-2 whitespace-nowrap transition-colors">Orders</button>
+        <button type="button" data-admin-tab="users" class="admin-tab px-4 py-2.5 text-sm font-bold border-b-2 whitespace-nowrap transition-colors">Customers</button>
+      </div>
+
+      <!-- Tab: Categories (Add, Update, Delete, Change/Reassign) -->
+      <div id="tab-categories" class="admin-panel space-y-6">
+        <!-- Quick Reassign / Change Category Card -->
+        <div class="card-surface p-5 sm:p-6 bg-gradient-to-r from-indigo-50/60 via-white to-cyan-50/50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-cyan-950/20">
+          <div class="flex flex-col lg:flex-row lg:items-end gap-4">
+            <div class="lg:w-1/3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-cyan-400">Change Categories</span>
+              <h2 class="text-base font-bold text-slate-900 dark:text-white mt-0.5">Move All Items Between Categories</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Reassign every product from one category to another in one click.</p>
+            </div>
+            <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label for="move-from-cat" class="label-text">From Category</label>
+                <select id="move-from-cat" class="input-field"></select>
+              </div>
+              <div>
+                <label for="move-to-cat" class="label-text">To Category</label>
+                <select id="move-to-cat" class="input-field"></select>
+              </div>
+              <button type="button" id="move-category-btn" class="btn-primary h-[42px] w-full text-xs">Move Items Now</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-surface overflow-hidden">
+          <div class="p-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">All Categories</h2>
+            <button type="button" onclick="AdminApp.openCategoryModal()" class="btn-primary text-xs py-2 px-4">+ Add Category</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-5 py-3.5">Category</th>
+                  <th class="px-5 py-3.5">Slug</th>
+                  <th class="px-5 py-3.5">Items</th>
+                  <th class="px-5 py-3.5">Order</th>
+                  <th class="px-5 py-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-categories-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Products & Prices -->
+      <div id="tab-products" class="admin-panel hidden space-y-4">
+        <div class="card-surface p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
+          <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto flex-1">
+            <input id="admin-prod-search" type="search" placeholder="Search items by name or SKU..." class="input-field sm:max-w-xs" />
+            <select id="admin-prod-filter-cat" class="input-field sm:w-52"></select>
+          </div>
+          <button type="button" onclick="AdminApp.openProductModal()" class="btn-primary text-xs w-full sm:w-auto shrink-0">+ Add Item &amp; Price</button>
+        </div>
+
+        <div class="card-surface overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-5 py-3.5">Product</th>
+                  <th class="px-5 py-3.5">Category (Change Inline)</th>
+                  <th class="px-5 py-3.5">Price</th>
+                  <th class="px-5 py-3.5">Stock</th>
+                  <th class="px-5 py-3.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Orders -->
+      <div id="tab-orders" class="admin-panel hidden">
+        <div class="card-surface overflow-hidden">
+          <div class="p-5 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Customer Orders</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-5 py-3.5">Order #</th>
+                  <th class="px-5 py-3.5">Customer</th>
+                  <th class="px-5 py-3.5">Items</th>
+                  <th class="px-5 py-3.5">Total</th>
+                  <th class="px-5 py-3.5">Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Users -->
+      <div id="tab-users" class="admin-panel hidden">
+        <div class="card-surface overflow-hidden">
+          <div class="p-5 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Registered Customers</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Passwords are stored exclusively as SHA-256 digests in SQLite.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr>
+                  <th class="px-5 py-3.5">Name</th>
+                  <th class="px-5 py-3.5">Email</th>
+                  <th class="px-5 py-3.5">Contact</th>
+                  <th class="px-5 py-3.5">Address</th>
+                  <th class="px-5 py-3.5">SHA-256 Hash</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Add / Edit Category -->
+  <div id="modal-category" class="hidden fixed inset-0 z-[90] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-surface w-full max-w-lg p-6 sm:p-7 space-y-5 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between">
+        <h2 id="cat-modal-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Add Category</h2>
+        <button type="button" onclick="AdminApp.closeModal('modal-category')" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">✕</button>
+      </div>
+      <form id="form-category" class="space-y-4">
+        <input type="hidden" id="cat-id" />
+        <div>
+          <label for="cat-name" class="label-text">Category Name</label>
+          <input id="cat-name" type="text" required minlength="2" placeholder="e.g. Gaming Peripherals" class="input-field" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cat-slug" class="label-text">Slug (optional)</label>
+            <input id="cat-slug" type="text" placeholder="gaming-peripherals" class="input-field font-mono text-xs" />
+          </div>
+          <div>
+            <label for="cat-sort" class="label-text">Sort Order</label>
+            <input id="cat-sort" type="number" value="0" class="input-field" />
+          </div>
+        </div>
+        <div>
+          <label for="cat-icon" class="label-text">Icon</label>
+          <select id="cat-icon" class="input-field">
+            <option value="cpu">CPU / Tech</option>
+            <option value="headphones">Headphones / Audio</option>
+            <option value="watch">Watch / Wearable</option>
+            <option value="laptop">Laptop / Hub</option>
+            <option value="keyboard">Keyboard / Desk</option>
+            <option value="home">Smart Home</option>
+          </select>
+        </div>
+        <div>
+          <label for="cat-desc" class="label-text">Description</label>
+          <textarea id="cat-desc" rows="2" placeholder="Short SEO-friendly category summary..." class="input-field"></textarea>
+        </div>
+        <div>
+          <label for="cat-image" class="label-text">Image URL</label>
+          <input id="cat-image" type="text" value="/assets/images/hero-tech.jpg" class="input-field text-xs font-mono" />
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="AdminApp.closeModal('modal-category')" class="btn-secondary text-xs">Cancel</button>
+          <button type="submit" class="btn-primary text-xs">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Delete Category (with Safe Reassign) -->
+  <div id="modal-delete-category" class="hidden fixed inset-0 z-[90] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-surface w-full max-w-md p-6 space-y-4">
+      <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Delete Category</h2>
+      <p id="del-cat-message" class="text-sm text-slate-600 dark:text-slate-300"></p>
+      <div id="del-cat-reassign-wrap" class="hidden space-y-2">
+        <label for="del-cat-moveto" class="label-text">Move existing items into:</label>
+        <select id="del-cat-moveto" class="input-field"></select>
+      </div>
+      <input type="hidden" id="del-cat-id" />
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="AdminApp.closeModal('modal-delete-category')" class="btn-secondary text-xs">Cancel</button>
+        <button type="button" id="confirm-delete-cat-btn" class="rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-4 py-2.5">Delete Category</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Product -->
+  <div id="modal-product" class="hidden fixed inset-0 z-[90] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card-surface w-full max-w-2xl p-6 sm:p-7 space-y-5 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between">
+        <h2 id="prod-modal-title" class="text-xl font-extrabold text-slate-900 dark:text-white">Add Item &amp; Price</h2>
+        <button type="button" onclick="AdminApp.closeModal('modal-product')" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center">✕</button>
+      </div>
+      <form id="form-product" class="space-y-4">
+        <input type="hidden" id="prod-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="prod-name" class="label-text">Product Name</label>
+            <input id="prod-name" type="text" required placeholder="e.g. Nexivo Studio Mic Pro" class="input-field" />
+          </div>
+          <div>
+            <label for="prod-category" class="label-text">Category</label>
+            <select id="prod-category" required class="input-field"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="prod-price" class="label-text">Price (₹)</label>
+            <input id="prod-price" type="number" step="1" min="0" required placeholder="4999" class="input-field tabular-nums" />
+          </div>
+          <div>
+            <label for="prod-compare" class="label-text">MRP / Compare (₹)</label>
+            <input id="prod-compare" type="number" step="1" min="0" placeholder="6499" class="input-field tabular-nums" />
+          </div>
+          <div>
+            <label for="prod-stock" class="label-text">Stock Qty</label>
+            <input id="prod-stock" type="number" min="0" value="25" required class="input-field tabular-nums" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="prod-sku" class="label-text">SKU</label>
+            <input id="prod-sku" type="text" placeholder="Auto-generated if empty" class="input-field font-mono text-xs" />
+          </div>
+          <div>
+            <label for="prod-badge" class="label-text">Badge (optional)</label>
+            <input id="prod-badge" type="text" placeholder="New, Bestseller, Hot" class="input-field" />
+          </div>
+        </div>
+        <div>
+          <label for="prod-image" class="label-text">Image Path or URL</label>
+          <div class="flex gap-2">
+            <input id="prod-image" type="text" value="/assets/images/hero-tech.jpg" class="input-field font-mono text-xs flex-1" />
+            <select id="prod-image-preset" class="input-field w-44 text-xs">
+              <option value="">Presets...</option>
+              <option value="/assets/images/hero-tech.jpg">Hero Tech</option>
+              <option value="/assets/images/blog-spatial-audio.jpg">ANC Headphones</option>
+              <option value="/assets/images/prod-watch.jpg">Smartwatch</option>
+              <option value="/assets/images/blog-usb4.jpg">USB4 / Dock</option>
+              <option value="/assets/images/blog-edge-ai.jpg">Edge AI Chip</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="prod-desc" class="label-text">Description</label>
+          <textarea id="prod-desc" rows="3" placeholder="Detailed SEO-friendly product description..." class="input-field"></textarea>
+        </div>
+        <label class="inline-flex items-center gap-2 text-sm font-semibold cursor-pointer">
+          <input id="prod-featured" type="checkbox" class="accent-indigo-600 w-4 h-4 rounded" />
+          Show in Featured Products on Homepage
+        </label>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="AdminApp.closeModal('modal-product')" class="btn-secondary text-xs">Cancel</button>
+          <button type="submit" class="btn-primary text-xs">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-200/80 dark:border-slate-800 py-6 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>Nexivo Admin Portal — Restricted Area</span>
+      <span>Authorized access only</span>
+    </div>
+  </footer>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

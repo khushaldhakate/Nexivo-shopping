@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 64" width="230" height="64" role="img" aria-label="Nexivo — Shop Smart Live Better">
+  <defs>
+    <linearGradient id="nxBagGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3CB63"/>
+      <stop offset="55%" stop-color="#D99A26"/>
+      <stop offset="100%" stop-color="#B87D1A"/>
+    </linearGradient>
+  </defs>
+  <!-- Shopping Bag Emblem -->
+  <path d="M20 20v-4a8 8 0 0116 0v4" fill="none" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M10 19h36l3.5 31a4.5 4.5 0 01-4.5 5H11a4.5 4.5 0 01-4.5-5L10 19z" fill="#141414"/>
+  <path d="M13 45c3.5-10 7-19 10.5-19 4.5 0 6.2 13 10.8 13 2.8 0 5.4-5.2 8-11.5" fill="none" stroke="url(#nxBagGold)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wordmark -->
+  <text x="60" y="39" font-family="'Plus Jakarta Sans', 'Inter', system-ui, sans-serif" font-size="33" font-weight="800" letter-spacing="-1">
+    <tspan fill="#141414">Nex</tspan><tspan fill="#D99A26">ivo</tspan>
+  </text>
+  <text x="62" y="53" font-family="'Inter', system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.8" fill="#6B7280">Shop Smart · Live Better</text>
+</svg>

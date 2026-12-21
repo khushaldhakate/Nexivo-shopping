@@ -1,0 +1,16 @@
+{
+  "name": "Nexivo — Next-Gen Tech & Smart Shopping",
+  "short_name": "Nexivo",
+  "description": "Shop premium audio, wearables, laptops, smart home gear, and accessories at Nexivo. Read expert engineering blogs on Edge AI, USB4, and Spatial Audio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

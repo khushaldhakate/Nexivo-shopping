@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Nexivo favicon">
+  <defs>
+    <linearGradient id="nxGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3CB63"/>
+      <stop offset="50%" stop-color="#D99A26"/>
+      <stop offset="100%" stop-color="#B87D1A"/>
+    </linearGradient>
+  </defs>
+  <!-- Shopping Bag Handle -->
+  <path d="M23 21v-5a9 9 0 0118 0v5" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Obsidian Bag Body -->
+  <path d="M12 20h40l4 34a5 5 0 01-5 6H13a5 5 0 01-5-6l4-34z" fill="#141414"/>
+  <!-- Golden Sweeping N Ribbon -->
+  <path d="M17 48c4-11 8-22 12-22 5 0 7 15 12 15 3 0 6-6 9-13" fill="none" stroke="url(#nxGold)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M44 27l6.5 1-2.2 6.2" fill="none" stroke="url(#nxGold)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

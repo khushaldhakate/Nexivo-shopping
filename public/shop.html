@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All Tech Products — Audio, Wearables, Docks &amp; AI | Nexivo</title>
+  <meta name="description" content="Browse the full Nexivo catalog: filter by category, price, and rating to find hybrid ANC headphones, titanium smartwatches, Thunderbolt 5 docks, Edge AI dev kits, and desk gear." />
+  <meta name="keywords" content="shop Nexivo, tech store catalog, wireless headphones, smartwatches, Thunderbolt docks, Edge AI kits, mechanical keyboard, GaN charger" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="/shop.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shop All Tech Products | Nexivo" />
+  <meta property="og:description" content="Filter Nexivo hardware by category, price range, and rating." />
+  <meta property="og:image" content="/assets/images/hero-tech.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tailwind.css" />
+  <script>if (localStorage.getItem('nexivo_theme') === 'dark') document.documentElement.classList.add('dark');</script>
+</head>
+<body data-page="shop">
+  <div id="nexivo-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <header class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-cyan-400">Nexivo Catalog</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-1">Shop Smart Tech</h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1.5">Precision hardware backed by warranty, live inventory, and fast shipping.</p>
+    </header>
+
+    <!-- Category Pills -->
+    <div id="shop-category-pills" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 custom-scroll"></div>
+
+    <!-- Search, Price & Sort Toolbar -->
+    <div class="card-surface p-4 sm:p-5 mb-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+      <div class="md:col-span-5">
+        <label for="shop-search" class="label-text">Search Catalog</label>
+        <input id="shop-search" type="search" placeholder="Search by name, SKU, or feature..." class="input-field" />
+      </div>
+      <div class="md:col-span-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="shop-max-price" class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">Max Price</label>
+          <span id="shop-max-price-label" class="text-xs font-bold text-indigo-600 dark:text-cyan-400 tabular-nums">Any</span>
+        </div>
+        <input id="shop-max-price" type="range" min="1000" max="35000" step="500" value="35000" class="w-full accent-indigo-600 cursor-pointer" />
+      </div>
+      <div class="md:col-span-2">
+        <label for="shop-sort" class="label-text">Sort By</label>
+        <select id="shop-sort" class="input-field">
+          <option value="featured">Featured</option>
+          <option value="price_asc">Price: Low → High</option>
+          <option value="price_desc">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+        </select>
+      </div>
+      <div class="md:col-span-2">
+        <button id="shop-clear-filters" type="button" class="btn-secondary w-full py-2.5 text-xs">Reset Filters</button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between mb-5">
+      <p id="shop-count" class="text-sm font-medium text-slate-500 dark:text-slate-400">Loading products...</p>
+    </div>
+
+    <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <div id="nexivo-footer"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/store.js"></script>
+</body>
+</html>
