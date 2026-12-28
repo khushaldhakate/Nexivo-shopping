@@ -82,6 +82,11 @@ app.get('/sitemap.xml', (req, res) => {
   res.send(generateSitemapXml(baseUrl, { categories, products, blogs }));
 });
 
+app.get('/googleaf59558fa86a275a.html', (_req, res) => {
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.sendFile(path.join(__dirname, '..', 'googleaf59558fa86a275a.html'));
+});
+
 app.get('/robots.txt', (req, res) => {
   const baseUrl = getBaseUrl(req);
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
