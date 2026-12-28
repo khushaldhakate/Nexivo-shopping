@@ -67,13 +67,18 @@ function sanitizeProduct(row) {
 // ============================================================
 // Dynamic SEO Routes (Google & Bing Search optimization)
 // ============================================================
+const ROOT_SITEMAP_PATH = path.join(__dirname, '..', 'sitemap.xml');
+
 app.get('/sitemap.xml', (req, res) => {
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  if (fs.existsSync(ROOT_SITEMAP_PATH)) {
+    return res.sendFile(ROOT_SITEMAP_PATH);
+  }
   const baseUrl = getBaseUrl(req);
   const categories = queryAll('SELECT slug FROM categories ORDER BY sort_order ASC, name ASC');
   const products = queryAll('SELECT slug FROM products ORDER BY id DESC');
   const blogs = queryAll('SELECT slug, published_at FROM blogs ORDER BY published_at DESC');
-  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=3600');
   res.send(generateSitemapXml(baseUrl, { categories, products, blogs }));
 });
 
