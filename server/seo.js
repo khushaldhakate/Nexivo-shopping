@@ -31,7 +31,6 @@ function generateSitemapXml(baseUrl, { categories = [], products = [], blogs = [
     { loc: '/', changefreq: 'daily', priority: '1.0', lastmod: today },
     { loc: '/shop.html', changefreq: 'daily', priority: '0.95', lastmod: today },
     { loc: '/blogs.html', changefreq: 'weekly', priority: '0.90', lastmod: today },
-    { loc: '/account.html', changefreq: 'monthly', priority: '0.40', lastmod: today },
   ];
 
   const categoryPages = categories.map((c) => ({
