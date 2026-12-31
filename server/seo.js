@@ -74,8 +74,6 @@ ${urls
 function generateRobotsTxt(baseUrl) {
   return `User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /checkout.html
 Disallow: /api/admin/
 
 Sitemap: ${baseUrl}/sitemap.xml

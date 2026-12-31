@@ -67,14 +67,9 @@ function sanitizeProduct(row) {
 // ============================================================
 // Dynamic SEO Routes (Google & Bing Search optimization)
 // ============================================================
-const ROOT_SITEMAP_PATH = path.join(__dirname, '..', 'sitemap.xml');
-
 app.get('/sitemap.xml', (req, res) => {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
-  if (fs.existsSync(ROOT_SITEMAP_PATH)) {
-    return res.sendFile(ROOT_SITEMAP_PATH);
-  }
   const baseUrl = getBaseUrl(req);
   const categories = queryAll('SELECT slug FROM categories ORDER BY sort_order ASC, name ASC');
   const products = queryAll('SELECT slug FROM products ORDER BY id DESC');
@@ -121,7 +116,7 @@ app.get('/product.html', (req, res, next) => {
         [id]
       );
 
-  if (!product) return res.send(html);
+  if (!product) return res.status(404).send(html);
 
   const baseUrl = getBaseUrl(req);
   const pageUrl = `${baseUrl}/product.html?slug=${encodeURIComponent(product.slug)}`;
@@ -182,7 +177,7 @@ app.get('/blog.html', (req, res, next) => {
   }
 
   const blog = queryOne('SELECT * FROM blogs WHERE slug = ?', [slug]);
-  if (!blog) return res.send(html);
+  if (!blog) return res.status(404).send(html);
 
   const baseUrl = getBaseUrl(req);
   const pageUrl = `${baseUrl}/blog.html?slug=${encodeURIComponent(blog.slug)}`;

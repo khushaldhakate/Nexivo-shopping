@@ -245,12 +245,12 @@
       .map(
         (item) => `
       <div class="flex gap-3.5 p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
-        <a href="/product.html?slug=${encodeURIComponent(item.slug || '')}&id=${item.id}" class="w-20 h-20 rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
+        <a href="/product.html?${item.slug ? `slug=${encodeURIComponent(item.slug)}` : `id=${item.id}`}" class="w-20 h-20 rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0">
           <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover"/>
         </a>
         <div class="flex-1 min-w-0">
           <div class="flex items-start justify-between gap-2">
-            <a href="/product.html?slug=${encodeURIComponent(item.slug || '')}&id=${item.id}" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 line-clamp-1">${escapeHtml(item.name)}</a>
+            <a href="/product.html?${item.slug ? `slug=${encodeURIComponent(item.slug)}` : `id=${item.id}`}" class="text-sm font-semibold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 line-clamp-1">${escapeHtml(item.name)}</a>
             <button type="button" onclick="Nexivo.removeFromCart(${item.id})" class="text-slate-400 hover:text-rose-500 transition-colors p-0.5" aria-label="Remove item">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
